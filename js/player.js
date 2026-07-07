@@ -9,7 +9,7 @@
 import {
     PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SPEED, JUMP_SPEED,
     MAX_HEALTH, GRAVITY, TERMINAL_VELOCITY, FRICTION, AIR_FRICTION,
-    WEAPON_LIST, DAMAGE_FLASH_DURATION, MAT, CLAMBER, GRAPPLE,
+    WEAPON_LIST, DAMAGE_FLASH_DURATION, MAT, CLAMBER, GRAPPLE, MAGMA,
 } from './constants.js';
 import { clamp, shadeColour } from './utils.js';
 import { Grapple } from './grapple.js';
@@ -439,12 +439,23 @@ export class Player {
 
     _checkLava(terrain) {
         const { ux, uy, tx, ty } = this.frame();
+        // Standing on a thin flow: sample just below the feet
         for (let a = -this.halfW; a <= this.halfW; a += 4) {
             const fx = this.x + tx * a - ux * (this.halfH + 1);
             const fy = this.y + ty * a - uy * (this.halfH + 1);
             if (terrain.isLavaWorld(fx, fy) ||
                 terrain.isLavaWorld(fx + ux, fy + uy)) {
-                this.takeDamage(0.5);
+                this.takeDamage(MAGMA.DAMAGE_PER_TICK);
+                return;
+            }
+        }
+        // Immersed in a pool: magma is not solid, so you sink into it and
+        // stand on its floor — sample a strip up the body from the feet
+        // row (a 1px film must still burn) to the centre
+        for (const b of [this.halfH - 1, this.halfH - 5, this.halfH - 10, 0]) {
+            if (terrain.isLavaWorld(this.x - ux * b, this.y - uy * b)) {
+                this.takeDamage(MAGMA.DAMAGE_PER_TICK);
+                return;
             }
         }
     }

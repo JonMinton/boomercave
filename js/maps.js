@@ -45,7 +45,9 @@ function carveWorm(terrain, theta, r, biasInward, maxSteps, coreR) {
         ? -Math.PI / 2 + randRange(-0.5, 0.5)   // roughly straight down
         : Math.PI / 2 + randRange(-0.6, 0.6);
     let th = theta, rr = r;
-    let radius = randRange(11, 16);
+    // Bore comfortably wider than the delver (20×34): horizontal crawls
+    // need ≥40px of clearance, and wiggle room makes traversal read fair
+    let radius = randRange(24, 32);
     const path = [];
 
     for (let s = 0; s < maxSteps; s++) {
@@ -61,7 +63,7 @@ function carveWorm(terrain, theta, r, biasInward, maxSteps, coreR) {
         const step = 6;
         th += (Math.cos(heading) * step) / Math.max(rr, 1);
         rr += Math.sin(heading) * step;
-        radius = Math.max(9, Math.min(18, radius + randRange(-1.2, 1.2)));
+        radius = Math.max(22, Math.min(36, radius + randRange(-1.4, 1.4)));
 
         // Never carve into the core shell — that's the player's sin to commit
         if (rr < coreR + MAGMA.BREACH_SHELL + 26) break;
@@ -87,12 +89,12 @@ function carveCavern(terrain, theta, r, arcHalf, radialHalf) {
 function carveGallery(terrain, theta, r, arcLen, coreR) {
     const dir = Math.random() < 0.5 ? 1 : -1;
     let rr = r;
-    let radius = randRange(9, 13);
+    let radius = randRange(23, 29);
     for (let s = 0; s < arcLen; s += 5) {
         const th = theta + dir * (s / Math.max(rr, 1));
         rr += randRange(-2.4, 2.4) + Math.sin(s * 0.02) * 1.5;
         rr = Math.max(coreR + MAGMA.BREACH_SHELL + 30, Math.min(terrain.rMax - 40, rr));
-        radius = Math.max(8, Math.min(15, radius + randRange(-1, 1)));
+        radius = Math.max(21, Math.min(32, radius + randRange(-1.2, 1.2)));
         const p = polarToWorld(th, rr);
         terrain.fillDisc(p.x, p.y, radius, MAT.AIR);
     }
@@ -165,8 +167,8 @@ export function generateWorld(terrain, lights, style) {
         const th = randRange(0, TWO_PI);
         const f = randRange(0.16, 0.72);
         const r = coreR + crust * f;
-        const arcHalf = randRange(45, 105);
-        const radialHalf = randRange(24, 52);
+        const arcHalf = randRange(60, 130);
+        const radialHalf = randRange(34, 62);
         carveCavern(terrain, th, r, arcHalf, radialHalf);
         caverns.push({ theta: th, r, f, arcHalf });
     }

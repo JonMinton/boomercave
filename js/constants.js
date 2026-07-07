@@ -162,7 +162,7 @@ export const MAGMA = Object.freeze({
     BREACH_BUDGET:   [700, 1400], // a provoked breach is angrier
     COOL_MS:         26000,  // magma cell lifetime before setting to obsidian
     COOL_JITTER:     9000,   // per-cell randomisation of the above
-    DAMAGE_PER_TICK: 1.4,    // player contact damage per lava check
+    DAMAGE_PER_TICK: 0.9,    // contact damage per frame (~54 hp/s: deadly, escapable)
     MAX_LIVE_CELLS:  2600,   // safety cap on simultaneously molten cells
 });
 export const DEFAULT_MAGMA = 'CALM';
