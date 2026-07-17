@@ -6,6 +6,8 @@ bends the arena into a hollow ring — **Boomer Cave fills the ring in**.
 Each world is a solid little planet honeycombed with caves, with a molten
 core at its heart, and you go *down into it*.
 
+![A delve in progress: the player deep in a cavern network with the molten core glowing below, a power crystal glinting nearby and daylight shafts far above](screenshot.png)
+
 Built with vanilla JS (ES6 modules), WebGL2, and Canvas 2D — no external
 dependencies, no build step.
 
